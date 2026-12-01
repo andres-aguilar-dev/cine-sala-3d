@@ -6,11 +6,9 @@ import {
   IconCalendar,
   IconChevron,
   IconCube,
-  IconFilm,
   IconGrid,
   IconNext,
   IconPrev,
-  IconShare,
   IconUser,
 } from './icons.tsx'
 
@@ -118,9 +116,8 @@ export default function App() {
             <strong>Horizonte Rojo</strong>
             <span>Sala 4 · Cine Centro</span>
           </div>
-          <button className="icon-btn" aria-label="Compartir" onClick={() => showToast('Enlace copiado (simulado)')}>
-            <IconShare />
-          </button>
+          <span aria-hidden />
+
         </header>
 
         <div className="chips">
@@ -137,9 +134,6 @@ export default function App() {
               +
             </button>
           </div>
-          <span className="chip">
-            <IconFilm /> Subtitulada
-          </span>
         </div>
 
         {view === 'seat' && activeSeat && settled && (
@@ -150,9 +144,11 @@ export default function App() {
         )}
 
         {view === 'plan' ? (
-          <button className="mode-btn" disabled={!selected.length} onClick={() => viewFrom(selected[0])}>
-            <IconCube /> {selected.length ? 'Ver en 3D' : 'Elige una butaca para verla en 3D'}
-          </button>
+          selected.length > 0 && (
+            <button className="mode-btn" onClick={() => viewFrom(selected[0])}>
+              <IconCube /> Ver en 3D
+            </button>
+          )
         ) : (
           <button className="mode-btn" onClick={backToPlan}>
             <IconGrid /> Volver al plano

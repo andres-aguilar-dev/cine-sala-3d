@@ -3,17 +3,11 @@ const base = { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke
 export const IconBack = () => (
   <svg {...base}><path d="M15 18l-6-6 6-6" /></svg>
 )
-export const IconShare = () => (
-  <svg {...base}><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6" /></svg>
-)
 export const IconCalendar = () => (
   <svg {...base} width={15} height={15}><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 10h18" /></svg>
 )
 export const IconUser = () => (
   <svg {...base} width={15} height={15}><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg>
-)
-export const IconFilm = () => (
-  <svg {...base} width={15} height={15}><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4" /></svg>
 )
 export const IconChevron = () => (
   <svg {...base} width={12} height={12}><path d="M6 9l6 6 6-6" /></svg>
