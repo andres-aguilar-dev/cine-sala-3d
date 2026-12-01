@@ -63,7 +63,7 @@ export interface SceneCallbacks {
 }
 
 const SEAT_COLORS = {
-  available: new Color('#e6eaf2'),
+  available: new Color('#f1f3f8'),
   hover: new Color('#b9cbff'),
   occupied: new Color('#4b505b'),
   blocked: new Color('#15181f'),
@@ -154,7 +154,7 @@ export class TheaterScene {
   private screenBar!: Mesh
   private seatLabels: Sprite[] = []
   private glows = new Map<number, Sprite>()
-  private glowTex = glowTexture()
+  private glowTex = glowTexture('90,135,255', 0.55)
   private raycaster = new Raycaster()
   private pointer = new Vector2()
   private selected = new Set<string>()
