@@ -15,7 +15,8 @@ import {
 } from './icons.tsx'
 
 const MAX_TICKETS = 8
-const money = (n: number) => `$${n.toFixed(2)}`
+const cop = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 })
+const money = (n: number) => cop.format(n)
 const seatLabel = (id: string) => {
   const s = SEAT_BY_ID.get(id)!
   return `Fila ${s.row} · Butaca ${s.number}`

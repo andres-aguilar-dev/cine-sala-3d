@@ -42,7 +42,8 @@ export const OCCUPIED = new Set([
   'B5', 'B6', 'C1', 'D4', 'D5', 'E7', 'E8', 'F3', 'G4', 'G5', 'G6', 'H1', 'H2', 'I5', 'J4', 'J5', 'J6', 'J7',
 ])
 
-export const PRICE = 6.5
+/** Precio por butaca en pesos colombianos. */
+export const PRICE = 12000
 
 // ---- Geometría de la sala (metros) ----
 export const COLS = 10
