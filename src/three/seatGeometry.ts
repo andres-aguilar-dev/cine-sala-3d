@@ -18,7 +18,7 @@ function place(g: BufferGeometry, x: number, y: number, z: number, rx = 0) {
 }
 
 /**
- * Butaca procedural. Origen = piso, centro de la butaca. Frente = -Z.
+ * Silla procedural. Origen = piso, centro de la silla. Frente = -Z.
  * Todas las partes se fusionan en una sola geometría para usar un InstancedMesh.
  */
 export function createSeatGeometry(): BufferGeometry {
@@ -47,7 +47,7 @@ const _s = new Vector3(1, 1, 1)
 const _e = new Euler()
 
 /**
- * Posición de la butaca según el "morph" entre el plano 2D (m = 0: cuadrícula recta en el piso)
+ * Posición de la silla según el "morph" entre el plano 2D (m = 0: cuadrícula recta en el piso)
  * y la sala 3D (m = 1: filas curvas sobre gradas, mirando a la pantalla).
  */
 export function seatPose(seat: Seat, m = 1) {

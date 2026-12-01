@@ -1,4 +1,4 @@
-// Verificación sin renderer: plano, orientación de butacas y picking.
+// Verificación sin renderer: plano, orientación de sillas y picking.
 import { InstancedMesh, Matrix4, MeshBasicMaterial, Raycaster, Vector3 } from 'three'
 import { ROWS, SCREEN_CENTER, SEATS, eyePosition } from '../src/data/layout.ts'
 import { createSeatGeometry, seatMatrix, seatPose } from '../src/three/seatGeometry.ts'
@@ -14,11 +14,11 @@ const check = (ok: boolean, msg: string) => {
 // 1. Plano
 const selectable = SEATS.filter((s) => s.status !== 'blocked')
 const blocked = SEATS.filter((s) => s.status === 'blocked')
-check(selectable.length === 78, `78 butacas seleccionables (hay ${selectable.length})`)
+check(selectable.length === 78, `78 sillas seleccionables (hay ${selectable.length})`)
 check(blocked.map((s) => s.id).join() === 'A7,A8', `bloqueadas A7,A8 (hay ${blocked.map((s) => s.id)})`)
 check(SEATS.filter((s) => s.row === 'A').map((s) => s.id).join() === 'A3,A4,A5,A6,A7,A8', 'fila A = A3..A8')
-check(SEATS.filter((s) => s.row === 'J').length === 10, 'fila J con 10 butacas')
-for (const r of 'BCDEFGHI') check(SEATS.filter((s) => s.row === r).length === 8, `fila ${r} con 8 butacas`)
+check(SEATS.filter((s) => s.row === 'J').length === 10, 'fila J con 10 sillas')
+for (const r of 'BCDEFGHI') check(SEATS.filter((s) => s.row === r).length === 8, `fila ${r} con 8 sillas`)
 check(new Set(SEATS.map((s) => s.id)).size === SEATS.length, 'ids únicos')
 check(Object.keys(ROWS)[0] === 'A', 'fila A primero (junto a la pantalla)')
 // Fila A más cerca de la pantalla que la J, y J más alta.
@@ -32,10 +32,10 @@ for (const s of SEATS) {
   const toScreen = screen.clone().sub(new Vector3(s.x, 0, s.z)).setY(0).normalize()
   check(fwd.dot(toScreen) > 0.95, `${s.id} mira a la pantalla (dot=${fwd.dot(toScreen).toFixed(3)})`)
   const e = eyePosition(s)
-  check(e.z > s.z, `${s.id} ojos detrás del centro de la butaca`)
+  check(e.z > s.z, `${s.id} ojos detrás del centro de la silla`)
 }
 
-// 3. Picking: un rayo vertical y uno desde la cámara aérea sobre cada butaca devuelven esa butaca.
+// 3. Picking: un rayo vertical y uno desde la cámara aérea sobre cada silla devuelven esa silla.
 const mesh = new InstancedMesh(createSeatGeometry(), new MeshBasicMaterial(), SEATS.length)
 mesh.updateMatrixWorld()
 const ray = new Raycaster()
@@ -50,7 +50,7 @@ SEATS.forEach((s, i) => {
   const hit = ray.intersectObject(mesh)[0]?.instanceId
   check(hit === i, `${s.id} picking en plano 2D (got ${hit === undefined ? '-' : SEATS[hit].id})`)
 })
-// Plano: butacas de la misma fila alineadas y sin solaparse.
+// Plano: sillas de la misma fila alineadas y sin solaparse.
 for (const r of Object.keys(ROWS)) {
   const row = SEATS.filter((s) => s.row === r)
   check(new Set(row.map((s) => s.flatZ)).size === 1, `fila ${r} recta en el plano`)
@@ -70,5 +70,5 @@ SEATS.forEach((s, i) => {
   check(cam === i, `${s.id} picking desde cámara aérea (got ${cam === undefined ? '-' : SEATS[cam].id})`)
 })
 
-console.log(failures ? `\n${failures} fallos` : `OK: ${SEATS.length} butacas, orientación y picking verificados`)
+console.log(failures ? `\n${failures} fallos` : `OK: ${SEATS.length} sillas, orientación y picking verificados`)
 process.exit(failures ? 1 : 0)

@@ -1,8 +1,8 @@
 // Plano de la sala (renderer-free: lo usan la escena y scripts/check-layout.ts).
 //
 // Cada fila es una cuadrícula de 10 columnas. Fila A = la más cercana a la pantalla.
-//   S = butaca disponible   X = butaca bloqueada (consume número)
-//   _ = sin butaca (consume número)   . = pasillo (no consume número)
+//   S = silla disponible   X = silla bloqueada (consume número)
+//   _ = sin silla (consume número)   . = pasillo (no consume número)
 
 export type SeatStatus = 'available' | 'occupied' | 'blocked'
 
@@ -13,11 +13,11 @@ export interface Seat {
   number: number
   col: number
   status: SeatStatus
-  /** Centro de la butaca a nivel del piso de su fila. */
+  /** Centro de la silla a nivel del piso de su fila. */
   x: number
   y: number
   z: number
-  /** Rotación en Y para que la butaca mire al punto focal de la pantalla. */
+  /** Rotación en Y para que la silla mire al punto focal de la pantalla. */
   rotationY: number
   /** Posición en el plano 2D (cuadrícula recta, sin curvatura ni gradas). */
   flatX: number
@@ -42,7 +42,7 @@ export const OCCUPIED = new Set([
   'B5', 'B6', 'C1', 'D4', 'D5', 'E7', 'E8', 'F3', 'G4', 'G5', 'G6', 'H1', 'H2', 'I5', 'J4', 'J5', 'J6', 'J7',
 ])
 
-/** Precio por butaca en pesos colombianos. */
+/** Precio por silla en pesos colombianos. */
 export const PRICE = 12000
 
 // ---- Geometría de la sala (metros) ----
@@ -105,7 +105,7 @@ function buildSeats(): Seat[] {
 export const SEATS = buildSeats()
 export const SEAT_BY_ID = new Map(SEATS.map((s) => [s.id, s]))
 
-/** Posición de los ojos de alguien sentado en la butaca. */
+/** Posición de los ojos de alguien sentado en la silla. */
 export function eyePosition(seat: Seat) {
   const back = 0.08
   return {

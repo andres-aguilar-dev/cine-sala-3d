@@ -19,7 +19,7 @@ const cop = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP',
 const money = (n: number) => cop.format(n)
 const seatLabel = (id: string) => {
   const s = SEAT_BY_ID.get(id)!
-  return `Fila ${s.row} · Butaca ${s.number}`
+  return `Fila ${s.row} · Silla ${s.number}`
 }
 
 export default function App() {
@@ -112,7 +112,7 @@ export default function App() {
     sceneRef.current?.showPlan()
   }, [])
 
-  // Selección -> escena. Si la butaca que se está viendo deja de estar elegida, cambia o vuelve al plano.
+  // Selección -> escena. Si la silla que se está viendo deja de estar elegida, cambia o vuelve al plano.
   useEffect(() => {
     sceneRef.current?.setSelection(selected)
     if (view !== 'seat' || !activeSeat || selected.includes(activeSeat)) return
@@ -220,19 +220,19 @@ export default function App() {
         ) : (
           <div className="legend">
             <span className="muted">
-              Viendo desde {activeIndex + 1} de {selected.length} butacas
+              Viendo desde {activeIndex + 1} de {selected.length} sillas
             </span>
           </div>
         )}
 
         <div className="picked">
           {view === 'seat' && selected.length > 1 && (
-            <button className="nav-btn" aria-label="Butaca anterior" onClick={() => step(-1)}>
+            <button className="nav-btn" aria-label="Silla anterior" onClick={() => step(-1)}>
               <IconPrev />
             </button>
           )}
           {selected.length === 0 ? (
-            <p className="muted">Toca {tickets === 1 ? 'una butaca' : `${tickets} butacas`} en el plano</p>
+            <p className="muted">Toca {tickets === 1 ? 'una silla' : `${tickets} sillas`} en el plano</p>
           ) : (
             selected.map((id) =>
               view === 'seat' ? (
@@ -258,7 +258,7 @@ export default function App() {
             )
           )}
           {view === 'seat' && selected.length > 1 && (
-            <button className="nav-btn" aria-label="Butaca siguiente" onClick={() => step(1)}>
+            <button className="nav-btn" aria-label="Silla siguiente" onClick={() => step(1)}>
               <IconNext />
             </button>
           )}

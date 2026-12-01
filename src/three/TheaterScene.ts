@@ -52,7 +52,7 @@ import { createSeatGeometry, seatMatrix, seatPose } from './seatGeometry.ts'
 import { crossTexture, glowTexture, screenBarTexture, textTexture } from './textures.ts'
 import { screenFragment, screenVertex } from './screenShader.ts'
 
-/** plan = plano 2D (cenital, casi ortográfico). seat = vista 3D desde una butaca. */
+/** plan = plano 2D (cenital, casi ortográfico). seat = vista 3D desde una silla. */
 export type ViewMode = 'plan' | 'seat'
 
 export interface SceneCallbacks {
@@ -109,7 +109,7 @@ interface Pose {
 /**
  * Transición de cámara por una curva de Bézier (p0 -> p1 -> p2).
  * El FOV se deriva del "tamaño de encuadre" (dist · tan(fov/2)) para que el paso de la vista
- * casi ortográfica del plano a la perspectiva de la butaca sea continuo (efecto dolly-zoom).
+ * casi ortográfica del plano a la perspectiva de la silla sea continuo (efecto dolly-zoom).
  */
 interface Tween {
   p: [Vector3, Vector3, Vector3]
@@ -322,7 +322,7 @@ export class TheaterScene {
     stage.position.set(0, 0.225, SCREEN.z + 0.35)
     this.room.add(stage)
 
-    // Cabina de proyección + haz de luz (solo en la vista desde la butaca).
+    // Cabina de proyección + haz de luz (solo en la vista desde la silla).
     const projY = 5.9
     const booth = new Mesh(new PlaneGeometry(0.7, 0.4), new MeshBasicMaterial({ color: '#cfe0ff' }))
     booth.position.set(0, projY, BACK_WALL_Z - 0.01)
@@ -464,7 +464,7 @@ export class TheaterScene {
     this.flyTo(from, via, to, 1, 0, duration, () => this.planControls(to))
   }
 
-  /** Vista desde una butaca. Desde el plano hace la transición completa 2D -> 3D. */
+  /** Vista desde una silla. Desde el plano hace la transición completa 2D -> 3D. */
   showSeat(id: string, duration = 2.8) {
     const to = this.seatPose(id)
     const from = this.currentPose()
@@ -572,7 +572,7 @@ export class TheaterScene {
   }
 
   private seatControls(p: Pose) {
-    // Orbitar alrededor de un punto pegado a los ojos = mirar alrededor desde la butaca.
+    // Orbitar alrededor de un punto pegado a los ojos = mirar alrededor desde la silla.
     const dir = p.target.clone().sub(p.pos).normalize()
     this.controls.target.copy(p.pos).addScaledVector(dir, 0.01)
     this.camera.position.copy(p.pos)
@@ -729,7 +729,7 @@ export class TheaterScene {
       this.updateNear()
       this.camera.lookAt(this.controls.target)
 
-      // 2D -> 3D: la sala se levanta en la primera parte (antes de bajar a la butaca).
+      // 2D -> 3D: la sala se levanta en la primera parte (antes de bajar a la silla).
       // 3D -> 2D: se aplana en la segunda parte (cuando la cámara ya subió).
       if (tw.m0 !== tw.m1) {
         const w = tw.m1 > tw.m0 ? smooth(0.05, 0.6, raw) : smooth(0.35, 0.95, raw)
@@ -752,7 +752,7 @@ export class TheaterScene {
     this.renderer.render(this.scene, this.camera)
   }
 
-  /** Coordenadas de pantalla del cojín de una butaca (para pruebas automatizadas). */
+  /** Coordenadas de pantalla del cojín de una silla (para pruebas automatizadas). */
   seatToScreen(id: string) {
     const i = SEATS.findIndex((s) => s.id === id)
     const p = seatPose(SEATS[i], this.morph)
