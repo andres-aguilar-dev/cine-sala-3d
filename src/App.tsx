@@ -14,6 +14,7 @@ import {
 } from './icons.tsx'
 
 const MAX_TICKETS = 8
+const LOOK_KEY = 'cine3d.lookLearned'
 const cop = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 })
 const money = (n: number) => cop.format(n)
 const seatLabel = (id: string) => {
@@ -46,6 +47,7 @@ export default function App() {
     onSeatTap: (_id: string) => {},
     onHover: (_id: string | null, _x: number, _y: number) => {},
     onSettled: () => setSettled(true),
+    onLook: () => {},
   })
   handlers.current.onSeatTap = (id) => {
     const seat = SEAT_BY_ID.get(id)!
@@ -64,6 +66,7 @@ export default function App() {
       onSeatTap: (id) => handlers.current.onSeatTap(id),
       onHover: (id, x, y) => handlers.current.onHover(id, x, y),
       onSettled: () => handlers.current.onSettled(),
+      onLook: () => handlers.current.onLook(),
     })
     sceneRef.current = scene
     if (import.meta.env.DEV) (window as unknown as { __scene: TheaterScene }).__scene = scene
@@ -73,18 +76,33 @@ export default function App() {
     }
   }, [])
 
-  // Guía visual de "puedes mover la cámara": aparece al entrar a 3D y se va con el primer toque.
-  const [lookHint, setLookHint] = useState(false)
+  // Guía "puedes mover la cámara": se muestra en 3D hasta que el usuario mueve la cámara una vez.
+  // Ese aprendizaje se recuerda (también entre visitas) y la guía no vuelve a salir.
+  const [lookLearned, setLookLearned] = useState(() => {
+    try {
+      return localStorage.getItem(LOOK_KEY) === '1'
+    } catch {
+      return false
+    }
+  })
+  handlers.current.onLook = () => {
+    if (lookLearned) return
+    setLookLearned(true)
+    try {
+      localStorage.setItem(LOOK_KEY, '1')
+    } catch {
+      /* sin almacenamiento: solo dura esta sesión */
+    }
+  }
 
   const viewFrom = useCallback(
     (id: string) => {
-      if (view === 'plan') setLookHint(true)
       setView('seat')
       setActiveSeat(id)
       setSettled(false)
       sceneRef.current?.showSeat(id)
     },
-    [view],
+    [],
   )
 
   const backToPlan = useCallback(() => {
@@ -115,7 +133,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <div className="stage" ref={stageRef} onPointerDown={() => lookHint && setLookHint(false)}>
+      <div className="stage" ref={stageRef}>
         <header className="topbar">
           <button className="icon-btn" aria-label="Volver" onClick={() => showToast('Prototipo: sin navegación')}>
             <IconBack />
@@ -149,7 +167,7 @@ export default function App() {
           </div>
         )}
 
-        {view === 'seat' && settled && lookHint && (
+        {view === 'seat' && settled && !lookLearned && (
           <div className="look-hint" aria-label="Puedes mover la cámara deslizando">
             <IconArrow dir="up" />
             <div className="look-row">

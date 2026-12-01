@@ -60,6 +60,8 @@ export interface SceneCallbacks {
   onHover: (id: string | null, clientX: number, clientY: number) => void
   /** La cámara terminó de llegar a la vista pedida. */
   onSettled: (mode: ViewMode) => void
+  /** El usuario movió la cámara en la vista 3D. */
+  onLook: () => void
 }
 
 const SEAT_COLORS = {
@@ -163,6 +165,7 @@ export class TheaterScene {
   private activeSeat: string | null = null
   private morph = 0
   private tween: Tween | null = null
+  private dragging = false
   private down: { x: number; y: number; t: number } | null = null
   private ro: ResizeObserver
   private tmp = new Vector3()
@@ -191,6 +194,12 @@ export class TheaterScene {
     this.controls.dampingFactor = 0.1
     this.controls.screenSpacePanning = true
     this.controls.addEventListener('change', this.clampTarget)
+    // Detecta cuando el usuario mira alrededor en 3D (arrastre real, no la cámara animada).
+    this.controls.addEventListener('start', () => (this.dragging = true))
+    this.controls.addEventListener('end', () => (this.dragging = false))
+    this.controls.addEventListener('change', () => {
+      if (this.dragging && this.mode === 'seat' && !this.tween) this.cb.onLook()
+    })
 
     this.buildLights()
     this.buildRoom()
