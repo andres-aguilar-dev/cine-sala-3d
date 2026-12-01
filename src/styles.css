@@ -80,7 +80,34 @@ button:disabled { cursor: default; }
   display: grid; gap: 2px; animation: fade 0.4s ease;
 }
 .seat-hint strong { font-size: 13px; }
-.seat-hint span { font-size: 11px; color: var(--muted); }
+
+/* Guía de cámara: flechas + "dedo" que se desliza. No captura toques. */
+.look-hint {
+  position: absolute; z-index: 2; left: 50%; top: 50%; translate: -50% -50%;
+  display: grid; justify-items: center; gap: 14px; padding: 18px; border-radius: 28px;
+  background: rgba(10, 13, 20, 0.45); backdrop-filter: blur(6px); color: #fff;
+  pointer-events: none; animation: fade 0.5s ease both;
+}
+.look-row { display: flex; align-items: center; gap: 26px; }
+.look-arrow { opacity: 0.85; filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.6)); }
+.look-arrow.left { animation: nudge-x 1.6s ease-in-out infinite reverse; }
+.look-arrow.right { animation: nudge-x 1.6s ease-in-out infinite; }
+.look-arrow.up { animation: nudge-y 1.6s ease-in-out infinite reverse; }
+.look-arrow.down { animation: nudge-y 1.6s ease-in-out infinite; }
+.look-finger {
+  width: 30px; height: 30px; border-radius: 50%; background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.18), 0 0 18px rgba(110, 147, 255, 0.7);
+  animation: swipe 3.2s ease-in-out infinite;
+}
+@keyframes nudge-x { 0%, 100% { translate: 0 0; } 50% { translate: 4px 0; } }
+@keyframes nudge-y { 0%, 100% { translate: 0 0; } 50% { translate: 0 4px; } }
+@keyframes swipe {
+  0%, 100% { translate: 0 0; }
+  20% { translate: -14px 0; }
+  45% { translate: 14px 0; }
+  65% { translate: 0 -12px; }
+  85% { translate: 0 12px; }
+}
 
 .tooltip {
   position: fixed; left: 0; top: 0; z-index: 5; pointer-events: none; opacity: 0;

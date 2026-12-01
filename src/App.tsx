@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { PRICE, SEAT_BY_ID, SEATS } from './data/layout.ts'
 import { TheaterScene, type ViewMode } from './three/TheaterScene.ts'
 import {
+  IconArrow,
   IconBack,
   IconCalendar,
   IconChevron,
@@ -72,12 +73,19 @@ export default function App() {
     }
   }, [])
 
-  const viewFrom = useCallback((id: string) => {
-    setView('seat')
-    setActiveSeat(id)
-    setSettled(false)
-    sceneRef.current?.showSeat(id)
-  }, [])
+  // Guía visual de "puedes mover la cámara": aparece al entrar a 3D y se va con el primer toque.
+  const [lookHint, setLookHint] = useState(false)
+
+  const viewFrom = useCallback(
+    (id: string) => {
+      if (view === 'plan') setLookHint(true)
+      setView('seat')
+      setActiveSeat(id)
+      setSettled(false)
+      sceneRef.current?.showSeat(id)
+    },
+    [view],
+  )
 
   const backToPlan = useCallback(() => {
     setView('plan')
@@ -107,7 +115,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <div className="stage" ref={stageRef}>
+      <div className="stage" ref={stageRef} onPointerDown={() => lookHint && setLookHint(false)}>
         <header className="topbar">
           <button className="icon-btn" aria-label="Volver" onClick={() => showToast('Prototipo: sin navegación')}>
             <IconBack />
@@ -117,7 +125,6 @@ export default function App() {
             <span>Sala 4 · Cine Centro</span>
           </div>
           <span aria-hidden />
-
         </header>
 
         <div className="chips">
@@ -139,7 +146,18 @@ export default function App() {
         {view === 'seat' && activeSeat && settled && (
           <div className="seat-hint" key={activeSeat}>
             <strong>{seatLabel(activeSeat)}</strong>
-            <span>Así se ve desde tu butaca · arrastra para mirar</span>
+          </div>
+        )}
+
+        {view === 'seat' && settled && lookHint && (
+          <div className="look-hint" aria-label="Puedes mover la cámara deslizando">
+            <IconArrow dir="up" />
+            <div className="look-row">
+              <IconArrow dir="left" />
+              <span className="look-finger" />
+              <IconArrow dir="right" />
+            </div>
+            <IconArrow dir="down" />
           </div>
         )}
 

@@ -21,6 +21,12 @@ export const IconGrid = () => (
 export const IconPrev = () => (
   <svg {...base} width={16} height={16}><path d="M15 18l-6-6 6-6" /></svg>
 )
+const ARROW_ROT = { up: 0, right: 90, down: 180, left: 270 } as const
+export const IconArrow = ({ dir }: { dir: keyof typeof ARROW_ROT }) => (
+  <svg {...base} width={22} height={22} className={`look-arrow ${dir}`} style={{ rotate: `${ARROW_ROT[dir]}deg` }}>
+    <path d="M12 19V5M6 11l6-6 6 6" />
+  </svg>
+)
 export const IconNext = () => (
   <svg {...base} width={16} height={16}><path d="M9 18l6-6-6-6" /></svg>
 )
