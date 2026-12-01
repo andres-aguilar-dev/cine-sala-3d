@@ -63,16 +63,16 @@ export interface SceneCallbacks {
 }
 
 const SEAT_COLORS = {
-  available: new Color('#4a72dc'),
-  hover: new Color('#86a6ff'),
-  occupied: new Color('#3a404e'),
+  available: new Color('#e6eaf2'),
+  hover: new Color('#b9cbff'),
+  occupied: new Color('#4b505b'),
   blocked: new Color('#15181f'),
-  selected: new Color('#f4f7ff'),
+  selected: new Color('#3d6cf0'),
 }
 const LABEL_COLORS = {
-  available: new Color('#0b1638'),
-  occupied: new Color('#8b93a5'),
-  selected: new Color('#1f47c9'),
+  available: new Color('#1b2333'),
+  occupied: new Color('#9aa0ac'),
+  selected: new Color('#ffffff'),
 }
 
 const ROOM_HALF_WIDTH = 4.7

@@ -5,9 +5,9 @@
   --line: rgba(255, 255, 255, 0.08);
   --text: #eef1f8;
   --muted: #8a92a6;
-  --blue: #4a72dc;
+  --blue: #3d6cf0;
   --blue-hi: #6e93ff;
-  --occupied: #2a2f3b;
+  --occupied: #4b505b;
   --white: #f4f7ff;
   --radius: 999px;
   color-scheme: dark;
@@ -108,9 +108,9 @@ button:disabled { cursor: default; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .legend .muted { margin-left: auto; }
 .dot { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
-.dot.available { background: var(--blue); }
-.dot.selected { background: var(--white); box-shadow: 0 0 8px var(--blue-hi); }
-.dot.occupied { background: var(--occupied); border: 1px solid #3a4150; }
+.dot.available { background: var(--white); }
+.dot.selected { background: var(--blue); box-shadow: 0 0 8px var(--blue-hi); }
+.dot.occupied { background: var(--occupied); }
 .muted { color: var(--muted); }
 
 .picked { display: flex; flex-wrap: wrap; gap: 8px; min-height: 34px; align-items: center; }
@@ -120,7 +120,7 @@ button:disabled { cursor: default; }
   border-radius: var(--radius); border: 1px solid rgba(110, 147, 255, 0.45);
   background: rgba(74, 114, 220, 0.16); font-size: 13px;
 }
-.seat-chip.active { background: var(--white); color: #10162a; border-color: var(--white); }
+.seat-chip.active { background: var(--blue); color: #fff; border-color: var(--blue-hi); }
 .seat-chip .x {
   width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; border: 0; padding: 0;
   background: rgba(255, 255, 255, 0.1); font-size: 14px; line-height: 1;
